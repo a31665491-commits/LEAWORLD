@@ -1,0 +1,438 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LEAWORLD -- Minecraft Java Сервер</title>
+    <meta name="description" content="Игровой сервер LEAWORLD для Minecraft Java Edition. Актуальная версия 1.21.4. Присоединяйся!">
+    <meta name="theme-color" content="#1a2a32">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b1a1e 0%, #102b2f 100%);
+            font-family: 'Segoe UI', 'Minecraft', 'Inter', system-ui, -apple-system, 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        body::before {
+            content: "◆";
+            font-size: 22vw;
+            position: fixed;
+            bottom: -5%;
+            right: -5%;
+            opacity: 0.03;
+            color: #6b8c5c;
+            pointer-events: none;
+            font-family: monospace;
+            transform: rotate(10deg);
+        }
+
+        body::after {
+            content: "⛏️";
+            font-size: 28vw;
+            position: fixed;
+            top: -10%;
+            left: -8%;
+            opacity: 0.03;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+
+        .server-card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(28, 35, 32, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 56px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(115, 180, 70, 0.3), 0 0 0 5px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid rgba(118, 192, 74, 0.5);
+        }
+
+        .server-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 32px 55px rgba(0, 0, 0, 0.6), 0 0 0 2px #7ad03a;
+        }
+
+        .header-grass {
+            background: linear-gradient(145deg, #3c6e47 0%, #2a5233 100%);
+            padding: 1.8rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid #8b5a2b;
+            position: relative;
+        }
+
+        .header-grass h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #f9e6cf;
+            text-shadow: 4px 4px 0 #3b2a1f, 2px 2px 12px #1e2a1a;
+            word-break: keep-all;
+            margin-bottom: 0.25rem;
+        }
+
+        .sub {
+            font-size: 1rem;
+            color: #e9ffdb;
+            background: #1c2a1bb3;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 2rem 2rem 2.2rem;
+        }
+
+        .info-panel {
+            background: #0d1a13c9;
+            border-radius: 32px;
+            padding: 1.4rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #62b142;
+            box-shadow: inset 0 1px 3px #00000033, 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            border-bottom: 1px dashed #3b5940;
+            padding-bottom: 0.7rem;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .label {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #b3f0a3;
+            min-width: 100px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .value {
+            font-size: 1.35rem;
+            font-weight: 600;
+            font-family: 'Fira Code', 'JetBrains Mono', monospace;
+            background: #05100788;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            color: #f2ffe0;
+            word-break: break-all;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(2px);
+        }
+
+        .badge {
+            background: #2f6b2f;
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            margin-left: 0.5rem;
+        }
+
+        .version-chip {
+            background: #ffcd7e;
+            color: #2d2b1f;
+            font-weight: bold;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .java-icon {
+            font-size: 1.2rem;
+            filter: drop-shadow(0 1px 1px black);
+        }
+
+        .ip-section {
+            background: #02100780;
+            border-radius: 28px;
+            padding: 1rem 1.8rem;
+            margin: 1.8rem 0 1.5rem;
+            text-align: center;
+            border: 1px solid #68b947;
+        }
+
+        .ip-label-small {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #b0e0a0;
+            letter-spacing: 2px;
+        }
+
+        .ip-address {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: monospace;
+            background: linear-gradient(135deg, #eef7e0, #d9f0ca);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            word-break: break-all;
+        }
+
+        .copy-btn, .join-btn {
+            background: #2c5a2b;
+            border: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: 0.15s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+            box-shadow: 0 3px 0 #163012;
+        }
+
+        .copy-btn:hover, .join-btn:hover {
+            background: #3f8842;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #1b3a17;
+        }
+
+        .copy-btn:active, .join-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #1b3a17;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.2rem;
+        }
+
+        .join-btn {
+            background: #1f6d4a;
+            box-shadow: 0 3px 0 #0d3523;
+            font-size: 1.2rem;
+            padding: 0.9rem 2rem;
+        }
+
+        .join-btn:hover {
+            background: #269b66;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            margin-top: 1.5rem;
+            color: #a1c491;
+            border-top: 1px solid #2e5a34;
+            padding-top: 1rem;
+        }
+
+        .toast-msg {
+            visibility: hidden;
+            min-width: 200px;
+            background-color: #2c2f1f;
+            color: #eaffcf;
+            text-align: center;
+            border-radius: 40px;
+            padding: 8px 20px;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 500;
+            box-shadow: 0 4px 12px black;
+            border-left: 5px solid #6cc24a;
+            z-index: 999;
+            transition: visibility 0s, opacity 0.25s;
+            opacity: 0;
+            font-size: 0.9rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .toast-msg.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @media (max-width: 540px) {
+            .server-card {
+                border-radius: 32px;
+            }
+            .header-grass h1 {
+                font-size: 2rem;
+            }
+            .label {
+                min-width: 80px;
+                font-size: 1rem;
+            }
+            .value {
+                font-size: 1rem;
+            }
+            .ip-address {
+                font-size: 1.4rem;
+            }
+            .content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="server-card">
+    <div class="header-grass">
+        <h1>⚔️ LEAWORLD ⚔️</h1>
+        <div class="sub">▸ Свободный PvP | Дружное комьюнити ◂</div>
+    </div>
+    
+    <div class="content">
+        <div class="info-panel">
+            <div class="info-row">
+                <span class="label">работает примерно с 14:00</span>
+                <span class="value"> ОНЛАЙН </span>
+                <span class="badge">Java Edition</span>
+            </div>
+            <div class="info-row">
+                <span class="label">⚡ ВЕРСИЯ</span>
+                <span class="value">
+                    <span class="version-chip">
+                        <span>🐉 Minecraft Java</span> 
+                        <strong>1.21.4</strong> (26.1.2)
+                    </span>
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="label">🧪 ПОДДЕРЖКА</span>
+                <span class="value">✅ Совместимость с последним релизом <strong>26.1.2</strong> </span>
+            </div>
+            <div class="info-row">
+                <span class="label">☕ ПЛАТФОРМА</span>
+                <span class="value"><span class="java-icon">☕</span> ТОЛЬКО JAVA EDITION</span>
+            </div>
+        </div>
+        
+        <div class="ip-section">
+            <div class="ip-label-small">🔌 ПРЯМОЙ АДРЕС ДЛЯ ПОДКЛЮЧЕНИЯ</div>
+            <div class="ip-address" id="serverIpDisplay">LEAWORLD.aternos.me:64526</div>
+            <div style="font-size: 0.75rem; margin-top: 6px; opacity: 0.7;">(Скопируй нажатием кнопки)</div>
+        </div>
+        
+        <div class="button-group">
+            <button class="copy-btn" id="copyIpBtn">📋 Скопировать IP</button>
+            <button class="join-btn" id="joinServerBtn">⛏️ ЗАЙТИ НА СЕРВЕР ⛏️</button>
+        </div>
+        
+        <div class="footer-note">
+            🧱 Работает на последней Java Edition | Версия (26.1.2)  
+            <br>💡 Нажми «Зайти на сервер» -- адрес скопируется автоматически.
+        </div>
+    </div>
+</div>
+
+<div id="toastMessage" class="toast-msg">✅ IP скопирован: LEAWORLD.aternos.me:64526</div>
+
+<script>
+    (function() {
+        const SERVER_IP = "LEAWORLD.aternos.me:64526";
+        const copyBtn = document.getElementById('copyIpBtn');
+        const joinBtn = document.getElementById('joinServerBtn');
+        const toast = document.getElementById('toastMessage');
+        
+        function showToast(message) {
+            if (toast) {
+                toast.textContent = message || "✅ IP скопирован: " + SERVER_IP;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2200);
+            }
+        }
+        
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast("✅ IP скопирован: " + text);
+                }).catch(() => {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+        
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, text.length);
+            let success = false;
+            try {
+                success = document.execCommand('copy');
+            } catch (err) {
+                console.warn(err);
+            }
+            document.body.removeChild(textarea);
+            if (success) {
+                showToast("✅ IP скопирован: " + text);
+            } else {
+                showToast("❌ Не удалось скопировать. Скопируй вручную: " + text);
+            }
+        }
+        
+        if (copyBtn) {
+            copyBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                copyToClipboard(SERVER_IP);
+            });
+        }
+        
+        if (joinBtn) {
+            joinBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                copyToClipboard(SERVER_IP);
+                showToast("🎮 Адрес скопирован! Открой Minecraft → Multiplayer → Add Server и вставь IP: " + SERVER_IP);
+            });
+        }
+        
+        const ipElement = document.getElementById('serverIpDisplay');
+        if (ipElement && ipElement.innerText.trim() !== SERVER_IP) {
+            ipElement.innerText = SERVER_IP;
+        }
+    })();
+</script>
+</body>
+</html>
